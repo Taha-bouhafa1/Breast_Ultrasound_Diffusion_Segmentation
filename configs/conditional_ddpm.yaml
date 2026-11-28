@@ -1,0 +1,64 @@
+name: conditional_ddpm
+seed: 42
+dataset_config: configs/dataset.yaml
+model:
+  base_channels: 64
+  channel_mults:
+    - 1
+    - 2
+    - 4
+    - 8
+    - 8
+  attention_resolutions:
+    - 24
+    - 12
+  num_res_blocks: 2
+  dropout: 0.1
+condition:
+  channels: 1
+mask:
+  channels: 1
+diffusion:
+  timesteps: 1000
+  noise_schedule: linear
+  ddim_steps: 100
+  ddim_eta: 0.0
+  loss: mse
+training:
+  epochs: 250
+  batch_size_per_gpu: 4
+  gradient_accumulation_steps: 2
+  eval_batch_size: 4
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  optimizer: adamw
+  lr_scheduler: cosine
+  warmup_epochs: 5
+  amp: true
+  seed: 42
+  validation_frequency: 10
+  validation_noise_batches: 1
+  validation_subset_size: 30
+  validation_figure_examples: 5
+  validation_figure_groups: 1
+  sample_k_validation: 1
+  sample_k_full_validation: 5
+  full_uncertainty_epochs:
+    - 10
+  early_stopping_evaluations: 5
+  snapshot_every_epochs: 25
+  log_every_steps: 10
+  dataloader_num_workers: 2
+uncertainty:
+  k_values:
+    - 5
+    - 10
+    - 20
+    - 50
+  entropy_eps: 1.0e-6
+  variance: true
+checkpoint:
+  dir: checkpoints/ddpm
+  selection_metric: validation_dice
+paths:
+  results_dir: results/ddpm

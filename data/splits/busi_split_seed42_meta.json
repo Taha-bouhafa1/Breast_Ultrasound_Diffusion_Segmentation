@@ -1,0 +1,460 @@
+{
+  "seed": 42,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "n_splits": 20,
+  "fold_assignment": {
+    "train": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "val": [
+      14,
+      15,
+      16
+    ],
+    "test": [
+      17,
+      18,
+      19
+    ]
+  },
+  "counts": {
+    "train": {
+      "benign": 305,
+      "malignant": 149,
+      "normal": 92
+    },
+    "val": {
+      "benign": 66,
+      "malignant": 31,
+      "normal": 20
+    },
+    "test": {
+      "benign": 66,
+      "malignant": 30,
+      "normal": 21
+    }
+  },
+  "duplicates": {
+    "dhash_size": 8,
+    "dhash_distance": 2,
+    "group_count": 672,
+    "multi_image_groups": [
+      [
+        "data/raw/BUSI/benign/benign (1).png",
+        "data/raw/BUSI/benign/benign (318).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (10).png",
+        "data/raw/BUSI/benign/benign (327).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (105).png",
+        "data/raw/BUSI/benign/benign (156).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (11).png",
+        "data/raw/BUSI/benign/benign (328).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (12).png",
+        "data/raw/BUSI/benign/benign (329).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (127).png",
+        "data/raw/BUSI/benign/benign (37).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (13).png",
+        "data/raw/BUSI/benign/benign (330).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (131).png",
+        "data/raw/BUSI/malignant/malignant (51).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (138).png",
+        "data/raw/BUSI/benign/benign (60).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (139).png",
+        "data/raw/BUSI/benign/benign (157).png",
+        "data/raw/BUSI/benign/benign (65).png",
+        "data/raw/BUSI/benign/benign (99).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (15).png",
+        "data/raw/BUSI/benign/benign (332).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (163).png",
+        "data/raw/BUSI/benign/benign (86).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (164).png",
+        "data/raw/BUSI/benign/benign (85).png",
+        "data/raw/BUSI/malignant/malignant (52).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (17).png",
+        "data/raw/BUSI/benign/benign (425).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (177).png",
+        "data/raw/BUSI/benign/benign (35).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (197).png",
+        "data/raw/BUSI/benign/benign (81).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (200).png",
+        "data/raw/BUSI/benign/benign (274).png",
+        "data/raw/BUSI/benign/benign (290).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (201).png",
+        "data/raw/BUSI/benign/benign (302).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (202).png",
+        "data/raw/BUSI/benign/benign (301).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (203).png",
+        "data/raw/BUSI/benign/benign (273).png",
+        "data/raw/BUSI/benign/benign (289).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (204).png",
+        "data/raw/BUSI/benign/benign (249).png",
+        "data/raw/BUSI/benign/benign (282).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (205).png",
+        "data/raw/BUSI/benign/benign (262).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (209).png",
+        "data/raw/BUSI/benign/benign (275).png",
+        "data/raw/BUSI/benign/benign (297).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (210).png",
+        "data/raw/BUSI/benign/benign (298).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (214).png",
+        "data/raw/BUSI/benign/benign (281).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (215).png",
+        "data/raw/BUSI/benign/benign (270).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (217).png",
+        "data/raw/BUSI/benign/benign (268).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (218).png",
+        "data/raw/BUSI/benign/benign (296).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (220).png",
+        "data/raw/BUSI/benign/benign (271).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (221).png",
+        "data/raw/BUSI/benign/benign (246).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (222).png",
+        "data/raw/BUSI/benign/benign (267).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (223).png",
+        "data/raw/BUSI/benign/benign (257).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (226).png",
+        "data/raw/BUSI/benign/benign (263).png",
+        "data/raw/BUSI/benign/benign (278).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (227).png",
+        "data/raw/BUSI/benign/benign (250).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (228).png",
+        "data/raw/BUSI/benign/benign (306).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (230).png",
+        "data/raw/BUSI/benign/benign (252).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (232).png",
+        "data/raw/BUSI/benign/benign (276).png",
+        "data/raw/BUSI/benign/benign (287).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (233).png",
+        "data/raw/BUSI/benign/benign (299).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (234).png",
+        "data/raw/BUSI/benign/benign (261).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (236).png",
+        "data/raw/BUSI/benign/benign (247).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (238).png",
+        "data/raw/BUSI/benign/benign (300).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (240).png",
+        "data/raw/BUSI/benign/benign (255).png",
+        "data/raw/BUSI/benign/benign (277).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (241).png",
+        "data/raw/BUSI/benign/benign (266).png",
+        "data/raw/BUSI/benign/benign (279).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (245).png",
+        "data/raw/BUSI/benign/benign (305).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (259).png",
+        "data/raw/BUSI/benign/benign (280).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (269).png",
+        "data/raw/BUSI/normal/normal (1).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (3).png",
+        "data/raw/BUSI/benign/benign (320).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (307).png",
+        "data/raw/BUSI/benign/benign (419).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (308).png",
+        "data/raw/BUSI/benign/benign (424).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (309).png",
+        "data/raw/BUSI/benign/benign (422).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (310).png",
+        "data/raw/BUSI/benign/benign (423).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (312).png",
+        "data/raw/BUSI/benign/benign (421).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (321).png",
+        "data/raw/BUSI/benign/benign (4).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (322).png",
+        "data/raw/BUSI/benign/benign (5).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (323).png",
+        "data/raw/BUSI/benign/benign (6).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (324).png",
+        "data/raw/BUSI/benign/benign (7).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (325).png",
+        "data/raw/BUSI/benign/benign (8).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (326).png",
+        "data/raw/BUSI/benign/benign (9).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (395).png",
+        "data/raw/BUSI/benign/benign (411).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (400).png",
+        "data/raw/BUSI/benign/benign (412).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (406).png",
+        "data/raw/BUSI/malignant/malignant (94).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (433).png",
+        "data/raw/BUSI/malignant/malignant (145).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (437).png",
+        "data/raw/BUSI/normal/normal (34).png"
+      ],
+      [
+        "data/raw/BUSI/malignant/malignant (10).png",
+        "data/raw/BUSI/malignant/malignant (112).png"
+      ],
+      [
+        "data/raw/BUSI/malignant/malignant (116).png",
+        "data/raw/BUSI/malignant/malignant (18).png"
+      ],
+      [
+        "data/raw/BUSI/malignant/malignant (118).png",
+        "data/raw/BUSI/malignant/malignant (119).png"
+      ],
+      [
+        "data/raw/BUSI/malignant/malignant (4).png",
+        "data/raw/BUSI/malignant/malignant (5).png"
+      ],
+      [
+        "data/raw/BUSI/malignant/malignant (96).png",
+        "data/raw/BUSI/malignant/malignant (97).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (104).png",
+        "data/raw/BUSI/normal/normal (107).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (119).png",
+        "data/raw/BUSI/normal/normal (30).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (122).png",
+        "data/raw/BUSI/normal/normal (25).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (124).png",
+        "data/raw/BUSI/normal/normal (27).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (125).png",
+        "data/raw/BUSI/normal/normal (22).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (127).png",
+        "data/raw/BUSI/normal/normal (32).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (13).png",
+        "data/raw/BUSI/normal/normal (5).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (130).png",
+        "data/raw/BUSI/normal/normal (26).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (131).png",
+        "data/raw/BUSI/normal/normal (19).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (21).png",
+        "data/raw/BUSI/normal/normal (63).png",
+        "data/raw/BUSI/normal/normal (64).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (23).png",
+        "data/raw/BUSI/normal/normal (81).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (38).png",
+        "data/raw/BUSI/normal/normal (43).png",
+        "data/raw/BUSI/normal/normal (50).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (39).png",
+        "data/raw/BUSI/normal/normal (56).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (40).png",
+        "data/raw/BUSI/normal/normal (46).png",
+        "data/raw/BUSI/normal/normal (59).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (41).png",
+        "data/raw/BUSI/normal/normal (44).png",
+        "data/raw/BUSI/normal/normal (47).png",
+        "data/raw/BUSI/normal/normal (61).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (42).png",
+        "data/raw/BUSI/normal/normal (45).png",
+        "data/raw/BUSI/normal/normal (49).png",
+        "data/raw/BUSI/normal/normal (62).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (51).png",
+        "data/raw/BUSI/normal/normal (52).png",
+        "data/raw/BUSI/normal/normal (54).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (55).png",
+        "data/raw/BUSI/normal/normal (67).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (58).png",
+        "data/raw/BUSI/normal/normal (60).png",
+        "data/raw/BUSI/normal/normal (69).png"
+      ],
+      [
+        "data/raw/BUSI/normal/normal (97).png",
+        "data/raw/BUSI/normal/normal (98).png"
+      ]
+    ],
+    "mixed_class_groups": [
+      [
+        "data/raw/BUSI/benign/benign (131).png",
+        "data/raw/BUSI/malignant/malignant (51).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (164).png",
+        "data/raw/BUSI/benign/benign (85).png",
+        "data/raw/BUSI/malignant/malignant (52).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (269).png",
+        "data/raw/BUSI/normal/normal (1).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (406).png",
+        "data/raw/BUSI/malignant/malignant (94).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (433).png",
+        "data/raw/BUSI/malignant/malignant (145).png"
+      ],
+      [
+        "data/raw/BUSI/benign/benign (437).png",
+        "data/raw/BUSI/normal/normal (34).png"
+      ]
+    ]
+  }
+}

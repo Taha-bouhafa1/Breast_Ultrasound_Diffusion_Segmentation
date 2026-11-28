@@ -1,0 +1,21 @@
+seed: 42
+image_size:
+  - 384
+  - 384
+image_interpolation: bilinear
+mask_interpolation: nearest
+multi_mask_policy: union
+split_file: data/splits/busi_split_seed42.csv
+ambiguous_resolution: null
+normal_policy: evaluation_only
+classes:
+  background: 0
+  tumor: 1
+dataloader:
+  num_workers: 2
+  pin_memory: true
+augmentation:
+  horizontal_flip: true
+  vertical_flip: true
+  rot90: true
+  intensity_jitter: 0.05

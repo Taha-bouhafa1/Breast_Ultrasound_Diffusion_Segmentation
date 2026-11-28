@@ -1,0 +1,21 @@
+{
+  "policy": "treat_conflicting_near_duplicate_pairs_as_tumor",
+  "source_of_truth": "benign mask of the paired image, resized to the target image with nearest-neighbour interpolation",
+  "original_normal_masks_ignored": true,
+  "pairs": [
+    {
+      "split": "train",
+      "tumor_image": "data/raw/BUSI/benign/benign (269).png",
+      "mask_source": "data/raw/BUSI/benign/benign (269)_mask.png",
+      "target_image": "data/raw/BUSI/normal/normal (1).png",
+      "original_target_mask": "data/raw/BUSI/normal/normal (1)_mask.png"
+    },
+    {
+      "split": "test",
+      "tumor_image": "data/raw/BUSI/benign/benign (437).png",
+      "mask_source": "data/raw/BUSI/benign/benign (437)_mask.png",
+      "target_image": "data/raw/BUSI/normal/normal (34).png",
+      "original_target_mask": "data/raw/BUSI/normal/normal (34)_mask.png"
+    }
+  ]
+}
