@@ -34,12 +34,22 @@ During inference, reverse diffusion starts from Gaussian noise and is conditione
 
 ## Experiments
 
+### Main model
+
 - Binary conditional DDPM segmentation with a deterministic 70/15/15 train/validation/test split.
 - Multi-mask union policy; ambiguous label overrides disabled.
 - Main setting: normal images are evaluation-only negatives.
 - Routine validation every 10 epochs with lightweight single-sample Dice/IoU.
 - Full uncertainty analysis at epoch 10 and at the final epoch: entropy, variance, mutual information, Grad-CAM, and visualization figures.
 - Final evaluation with multiple uncertainty sample counts: `5`, `10`, `20`, `50`.
+
+### Planned baseline comparisons
+
+- **U-Net**: standard encoder-decoder convolutional segmentation baseline.
+- **Attention U-Net**: U-Net with attention gates for focused feature selection.
+- **SegNet**: encoder-decoder baseline with pooling-index upsampling.
+- **DeepLabV3+**: atrous convolution and ASPP baseline for multi-scale context.
+- All baselines use the same binary tumor target, split, preprocessing, and Dice/IoU/HD95 evaluation protocol.
 
 ## Project tree
 
