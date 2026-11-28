@@ -1,4 +1,4 @@
-# Breast US Conditional DDPM Segmentation
+# Breast Ultrasound Conditional DDPM Segmentation
 
 Conditional diffusion model for binary tumor segmentation on BUSI breast ultrasound images. Benign and malignant masks are merged as tumor `1`; normal images are background `0`.
 
@@ -16,7 +16,21 @@ The following diagram illustrates the training and inference pipelines of the co
   />
 </p>
 
-During training, Gaussian noise is added to the ground-truth mask at sampled timesteps. The conditional U-Net receives the noisy mask, the ultrasound image, and a timestep embedding, then predicts the added noise; the objective is mean-squared error between the sampled and predicted noise. During inference, reverse diffusion starts from Gaussian noise and is conditioned on the ultrasound image to produce a segmentation probability map. Repeated stochastic predictions are used to estimate pixel-wise uncertainty.
+During training, Gaussian noise is added to the ground-truth mask at sampled timesteps:
+
+$$
+M_t = \sqrt{\bar{\alpha}_t} M_0 + \sqrt{1 - \bar{\alpha}_t}\,\epsilon,
+\quad \epsilon \sim \mathcal{N}(0, I).
+$$
+
+The conditional U-Net receives the noisy mask \(M_t\), the ultrasound image \(I\), and a timestep embedding \(t\), then predicts the noise \(\hat{\epsilon}_\theta(M_t, I, t)\). The training objective is:
+
+$$
+\mathcal{L}_{MSE} = \mathbb{E}_{t, M_0, \epsilon}
+\left[ \|\epsilon - \hat{\epsilon}_\theta(M_t, I, t)\|_2^2 \right].
+$$
+
+During inference, reverse diffusion starts from Gaussian noise and is conditioned on the ultrasound image to produce a segmentation probability map. Repeated stochastic predictions are used to estimate pixel-wise uncertainty.
 
 ## Experiments
 
