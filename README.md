@@ -4,6 +4,20 @@ Conditional diffusion model for binary tumor segmentation on BUSI breast ultraso
 
 Training was performed on Kaggle GPU infrastructure.
 
+## Architecture
+
+The following diagram illustrates the training and inference pipelines of the conditional diffusion framework.
+
+<p align="center">
+  <img
+    src="docs/figures/conditional_ddpm_architecture.png"
+    alt="Conditional DDPM architecture for breast ultrasound tumor segmentation"
+    width="100%"
+  />
+</p>
+
+During training, Gaussian noise is added to the ground-truth mask at sampled timesteps. The conditional U-Net receives the noisy mask, the ultrasound image, and a timestep embedding, then predicts the added noise; the objective is mean-squared error between the sampled and predicted noise. During inference, reverse diffusion starts from Gaussian noise and is conditioned on the ultrasound image to produce a segmentation probability map. Repeated stochastic predictions are used to estimate pixel-wise uncertainty.
+
 ## Experiments
 
 - Binary conditional DDPM segmentation with a deterministic 70/15/15 train/validation/test split.
