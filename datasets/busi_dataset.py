@@ -42,13 +42,28 @@ def resolve_mask_path(image_rel, ambiguous_map):
 
 def load_binary_mask(root, mask_rel, size):
     base = Path(root) / mask_rel
-    paths = [base]
-    paths.extend(sorted(base.parent.glob(base.stem + "_*.png")))
+    parent = base.parent
+    stem = base.stem
+    
+    candidates = []
+    if base.exists():
+        candidates.append(base)
+    candidates.extend(sorted(parent.glob(stem + "_*.png")))
+    
+    seen = set()
+    unique = []
+    for path in candidates:
+        if path not in seen:
+            seen.add(path)
+            unique.append(path)
     merged = None
-    for path in paths:
+    for path in unique:
         current = Image.open(path).convert("L").resize(size, Image.Resampling.NEAREST)
         array = np.asarray(current) > 0
         merged = array if merged is None else merged | array
+    if merged is None:
+        
+        merged = np.zeros((int(size[1]), int(size[0])), dtype=bool)
     return Image.fromarray((merged.astype("uint8") * 255), mode="L")
 
 

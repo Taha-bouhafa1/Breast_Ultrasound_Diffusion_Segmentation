@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from metrics.segmentation import to_numpy
+from metrics.segmentation import aggregate_confusion, to_numpy
 
 
 def stack_probability_samples(samples, expected_k=None):

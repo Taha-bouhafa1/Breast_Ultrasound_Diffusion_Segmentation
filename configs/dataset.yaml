@@ -1,7 +1,7 @@
 seed: 42
 image_size:
-  - 384
-  - 384
+  - 64
+  - 64
 image_interpolation: bilinear
 mask_interpolation: nearest
 multi_mask_policy: union

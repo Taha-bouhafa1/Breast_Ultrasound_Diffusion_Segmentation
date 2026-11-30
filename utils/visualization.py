@@ -54,18 +54,16 @@ def _add_colorbar(figure, axis, image, label):
 
 
 def save_training_figure(rows, save_path):
-    columns = [
-        "original ultrasound",
-        "GT (black background)",
-        "t=750",
-        "t=500",
-        "t=250",
-        "final binary prediction",
-    ]
+    if not rows:
+        return
+    timesteps = sorted((int(value) for value in rows[0]["steps"]), reverse=True)
+    columns = ["original ultrasound", "GT (black background)"]
+    columns.extend(f"t={timestep}" for timestep in timesteps)
+    columns.append("final binary prediction")
     figure, axes = plt.subplots(
         len(rows),
         len(columns),
-        figsize=(17.0, 3.0 * len(rows)),
+        figsize=(3.4 * len(columns), 3.0 * len(rows)),
         squeeze=False,
     )
     axes = _prepare_axes(axes, len(rows), len(columns))
@@ -73,11 +71,12 @@ def save_training_figure(rows, save_path):
         images = [
             (_condition(row["image"]), "gray"),
             (_binary(row["mask"]), "gray"),
-            (_probability(row["steps"][750]["x0"]), "gray"),
-            (_probability(row["steps"][500]["x0"]), "gray"),
-            (_probability(row["steps"][250]["x0"]), "gray"),
-            (_binary(row["prediction"]), "gray"),
         ]
+        images.extend(
+            (_probability(row["steps"][timestep]["x0"]), "gray")
+            for timestep in timesteps
+        )
+        images.append((_binary(row["prediction"]), "gray"))
         for column_index, axis in enumerate(axes[row_index]):
             array, colormap = images[column_index]
             axis.imshow(
@@ -105,84 +104,133 @@ def save_validation_figure(
     information,
     variance,
     save_path,
+    cam=None,
+    denoising_steps=None,
 ):
-    if len(samples) != 5:
-        raise ValueError("Exactly five samples are required")
-    figure, axes = plt.subplots(3, 5, figsize=(17.0, 11.5), squeeze=False)
-    axes = _prepare_axes(axes, 3, 5)
-    first_row = [
-        (_condition(condition), "gray", "original ultrasound"),
-        (_binary(ground_truth), "gray", "GT (black background)"),
-        *[
-            (_binary(sample), "gray", f"sample {index + 1}")
-            for index, sample in enumerate(samples[:3])
-        ],
-    ]
-    for column, (array, colormap, title) in enumerate(first_row):
-        axis = axes[0, column]
-        axis.imshow(array, cmap=colormap, vmin=0.0, vmax=1.0, interpolation="nearest")
-        axis.set_title(title, fontsize=10)
-        axis.axis("off")
+    sample_count = len(samples)
+    if not 1 <= sample_count <= 10:
+        raise ValueError("Between one and ten samples are required")
+    columns = 5
+    panel_count = 9 + sample_count
+    if denoising_steps:
+        panel_count += len(denoising_steps)
+    rows = max(3, (panel_count + columns - 1) // columns)
+    figure, axes = plt.subplots(rows, columns, figsize=(17.0, 3.0 * rows), squeeze=False)
+    axes = _prepare_axes(axes, rows, columns)
+    flat_axes = axes.ravel()
 
-    for column, (array, title) in enumerate(
+    panels = [
+        (_condition(condition), "gray", 0.0, 1.0, "original ultrasound", None),
+        (_binary(ground_truth), "gray", 0.0, 1.0, "GT (black background)", None),
+    ]
+    panels.extend(
+        (_binary(sample), "gray", 0.0, 1.0, f"sample {index + 1}", None)
+        for index, sample in enumerate(samples)
+    )
+    if denoising_steps:
+        panels.extend(
+            (
+                _probability(x0_array),
+                "gray",
+                0.0,
+                1.0,
+                f"t={timestep}",
+                None,
+            )
+            for timestep, x0_array in denoising_steps
+        )
+    panels.extend(
         [
-            (_binary(samples[3]), "sample 4"),
-            (_binary(samples[4]), "sample 5"),
+            (_probability(mean_probability), "gray", 0.0, 1.0, "mean probability", "Probability"),
+            (_binary(mean_probability), "gray", 0.0, 1.0, "binary final prediction", None),
+            (
+                _probability(entropy),
+                "jet",
+                0.0,
+                1.0,
+                "predictive entropy",
+                "Entropy",
+            ),
+            (_probability(variance), "jet", 0.0, 0.25, "prediction variance", "Variance"),
+            (
+                _probability(information),
+                "jet",
+                0.0,
+                1.0,
+                "mutual information",
+                "Mutual information",
+            ),
         ]
-    ):
-        axis = axes[1, column]
-        axis.imshow(array, cmap="gray", vmin=0.0, vmax=1.0, interpolation="nearest")
+    )
+    for index, (array, colormap, vmin, vmax, title, label) in enumerate(panels):
+        axis = flat_axes[index]
+        image = axis.imshow(
+            array,
+            cmap=colormap,
+            vmin=vmin,
+            vmax=vmax,
+            interpolation="nearest",
+        )
         axis.set_title(title, fontsize=10)
         axis.axis("off")
+        if label is not None:
+            _add_colorbar(figure, axis, image, label)
 
-    probability_axis = axes[1, 2]
-    probability_image = probability_axis.imshow(
-        _probability(mean_probability),
+    overlay_axis = flat_axes[len(panels)]
+    overlay_axis.imshow(
+        _condition(condition),
         cmap="gray",
         vmin=0.0,
         vmax=1.0,
         interpolation="nearest",
     )
-    probability_axis.set_title("mean probability", fontsize=10)
-    probability_axis.axis("off")
-    _add_colorbar(figure, probability_axis, probability_image, "Probability")
-
-    binary_axis = axes[1, 3]
-    binary_axis.imshow(
-        _binary(mean_probability),
-        cmap="gray",
-        vmin=0.0,
-        vmax=1.0,
-        interpolation="nearest",
-    )
-    binary_axis.set_title("binary final prediction", fontsize=10)
-    binary_axis.axis("off")
-    axes[1, 4].axis("off")
-
-    uncertainty = [
-        (_probability(entropy), "inferno", "predictive entropy", "Normalized entropy", 1.0),
-        (_probability(information), "inferno", "mutual information", "Mutual information", 1.0),
-        (_probability(variance), "inferno", "prediction variance", "Variance", 0.25),
-    ]
-    for column, (array, colormap, title, label, maximum) in enumerate(uncertainty):
-        axis = axes[2, column]
-        image = axis.imshow(array, cmap=colormap, vmin=0.0, vmax=maximum, interpolation="nearest")
-        axis.set_title(title, fontsize=10)
-        axis.axis("off")
-        _add_colorbar(figure, axis, image, label)
-    overlay_axis = axes[2, 3]
-    overlay_axis.imshow(_condition(condition), cmap="gray", vmin=0.0, vmax=1.0)
     overlay_image = overlay_axis.imshow(
         _probability(entropy),
         cmap="inferno",
         alpha=0.55,
         vmin=0.0,
         vmax=1.0,
+        interpolation="nearest",
     )
     overlay_axis.set_title("uncertainty overlay", fontsize=10)
     overlay_axis.axis("off")
     _add_colorbar(figure, overlay_axis, overlay_image, "Normalized entropy")
-    axes[2, 4].axis("off")
+
+    cam_axis = flat_axes[len(panels) + 1]
+    cam_axis.imshow(
+        _condition(condition),
+        cmap="gray",
+        vmin=0.0,
+        vmax=1.0,
+        interpolation="nearest",
+    )
+    if cam is None:
+        cam_axis.text(
+            0.5,
+            0.5,
+            "No Grad-CAM available",
+            transform=cam_axis.transAxes,
+            ha="center",
+            va="center",
+            fontsize=9,
+            color="white",
+            bbox={"facecolor": "black", "alpha": 0.55, "pad": 3},
+        )
+    else:
+        cam_image = cam_axis.imshow(
+            _probability(cam),
+            cmap="jet",
+            alpha=0.55,
+            vmin=0.0,
+            vmax=1.0,
+            interpolation="nearest",
+        )
+        _add_colorbar(figure, cam_axis, cam_image, "Grad-CAM score")
+    cam_axis.set_title("Grad-CAM overlay", fontsize=10)
+    cam_axis.axis("off")
+
+    for axis in flat_axes[panel_count:]:
+        axis.axis("off")
 
     figure.tight_layout()
     Path(save_path).parent.mkdir(parents=True, exist_ok=True)
@@ -443,4 +491,122 @@ def save_explainability_summary(
     figure.tight_layout()
     Path(save_path).parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(save_path, dpi=150, bbox_inches="tight")
+    plt.close(figure)
+
+
+def save_publication_figure(
+    condition,
+    ground_truth,
+    samples,
+    mean_probability,
+    final_binary,
+    entropy,
+    variance,
+    grad_cam,
+    save_path,
+    diffusion_cam=None,
+    max_samples=5,
+    denoising_steps=None,
+):
+    
+    sample_list = list(samples)[: int(max_samples)]
+    while len(sample_list) < int(max_samples):
+        sample_list.append(sample_list[-1] if sample_list else mean_probability)
+
+    panels = [
+        (_condition(condition), "gray", 0.0, 1.0, "Original ultrasound", None),
+        (_binary(ground_truth), "gray", 0.0, 1.0, "Ground truth", None),
+    ]
+    panels.extend(
+        (_binary(sample), "gray", 0.0, 1.0, f"Sample {index + 1}", None)
+        for index, sample in enumerate(sample_list)
+    )
+    if denoising_steps:
+        panels.extend(
+            (
+                _probability(x0_array),
+                "gray",
+                0.0,
+                1.0,
+                f"t={timestep}",
+                None,
+            )
+            for timestep, x0_array in denoising_steps
+        )
+    panels.extend(
+        [
+            (_probability(mean_probability), "gray", 0.0, 1.0, "Mean probability", "Probability"),
+            (_binary(final_binary), "gray", 0.0, 1.0, "Final binary", None),
+            (_probability(entropy), "jet", 0.0, 1.0, "Predictive entropy", "Entropy"),
+            (
+                _probability(variance),
+                "jet",
+                0.0,
+                max(0.25, float(np.asarray(variance).max())),
+                "Predictive variance",
+                "Variance",
+            ),
+        ]
+    )
+
+    columns = 5
+    rows = (len(panels) + 2 + columns - 1) // columns
+    figure, axes = plt.subplots(rows, columns, figsize=(4.2 * columns, 3.4 * rows), squeeze=False)
+    axes = _prepare_axes(axes, rows, columns)
+    flat_axes = axes.ravel()
+
+    for index, (array, colormap, vmin, vmax, title, label) in enumerate(panels):
+        axis = flat_axes[index]
+        image = axis.imshow(
+            array, cmap=colormap, vmin=vmin, vmax=vmax, interpolation="nearest"
+        )
+        axis.set_title(title, fontsize=10)
+        axis.axis("off")
+        if label is not None:
+            _add_colorbar(figure, axis, image, label)
+
+    overlay_specs = [
+        (grad_cam, "Grad-CAM", "jet"),
+        (diffusion_cam, "Diffusion-CAM", "jet"),
+    ]
+    for offset, (overlay, title, colormap) in enumerate(overlay_specs):
+        axis = flat_axes[len(panels) + offset]
+        axis.imshow(
+            _condition(condition), cmap="gray", vmin=0.0, vmax=1.0, interpolation="nearest"
+        )
+        if overlay is None:
+            axis.text(
+                0.5,
+                0.5,
+                "Not available",
+                transform=axis.transAxes,
+                ha="center",
+                va="center",
+                fontsize=9,
+                color="white",
+                bbox={"facecolor": "black", "alpha": 0.55, "pad": 3},
+            )
+        else:
+            overlay_image = axis.imshow(
+                _probability(overlay),
+                cmap=colormap,
+                alpha=0.55,
+                vmin=0.0,
+                vmax=1.0,
+                interpolation="nearest",
+            )
+            _add_colorbar(figure, axis, overlay_image, "Score")
+        axis.set_title(title, fontsize=10)
+        axis.axis("off")
+
+    for axis in flat_axes[len(panels) + len(overlay_specs):]:
+        axis.axis("off")
+
+    figure.suptitle(
+        "Conditional DDPM — uncertainty-aware breast ultrasound segmentation",
+        fontsize=13,
+    )
+    figure.tight_layout()
+    Path(save_path).parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(save_path, dpi=200, bbox_inches="tight")
     plt.close(figure)

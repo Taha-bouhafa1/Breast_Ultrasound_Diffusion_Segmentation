@@ -45,6 +45,7 @@ mlruns/
 *.tar
 *.tar.gz
 *.tgz
+*.pdf
 audit_source_files.zip
 
 # Test/cache artifacts
