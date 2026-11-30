@@ -9,7 +9,7 @@ The following diagram illustrates the training and inference pipelines of the co
 
 <p align="center">
   <img
-    src="docs/figures/conditional_ddpm_architecture.png"
+    src="Conditional Diffusion for Ultrasound Uncertainty Segmentation.png"
     alt="Conditional DDPM architecture for breast ultrasound tumor segmentation"
     width="100%"
   />
