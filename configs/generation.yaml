@@ -1,0 +1,66 @@
+name: image_mask_generation
+seed: 42
+device: auto
+image_size: 256
+channels: 2
+T: 2000
+timesteps: 2000
+beta_schedule: linear
+beta_start: 0.0001
+beta_end: 0.02
+ddpm_steps: 2000
+ddim_steps: 2000
+sample_steps: 2000
+sample_range: minus_one_one
+mask_threshold: 0.5
+num_samples: 64
+top_k: 20
+batch_size: 8
+model:
+  base_channels: 64
+  channel_mults:
+    - 1
+    - 2
+    - 4
+    - 8
+    - 8
+  rsu_depths:
+    - 7
+    - 6
+    - 5
+    - 4
+    - 3
+  num_rsu_blocks_per_level: 2
+  num_res_blocks: 2
+  attention_resolutions:
+    - 64
+  dropout: 0.0
+  use_batchnorm: true
+  num_attention_heads: 1
+train:
+  enabled: false
+  data_root: .
+  dataset_config: configs/dataset.yaml
+  split: train
+  include_normals: false
+  epochs: 100
+  batch_size: 4
+  learning_rate: 0.000025
+  weight_decay: 0.0
+  gradient_accumulation_steps: 1
+  num_workers: 2
+  amp: true
+  log_every_steps: 10
+filter:
+  backend: auto
+  clip_model: ViT-B-32
+  clip_pretrained: laion2b_s34b_b79k
+  hf_model: openai/clip-vit-base-patch32
+  openai_clip_model: ViT-B/32
+  batch_size: 32
+  max_reference_images: 256
+  thumbnail_size: 64
+paths:
+  checkpoint: checkpoints/generation/latest.pth
+  reference_dir: data/reference
+  output_dir: results/generation

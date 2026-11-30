@@ -14,7 +14,13 @@ from datasets.busi_dataset import build_datasets
 from diffusion.noise_scheduler import NoiseScheduler
 from diffusion.sampler import DDIMSampler
 from models.conditional_ddpm.unet import build_conditional_unet
-from training.train_conditional_ddpm import load_yaml, run_validation, save_json, set_seed
+from training.train_conditional_ddpm import (
+    load_yaml,
+    run_validation,
+    save_json,
+    set_seed,
+    validation_steps,
+)
 
 
 def parse_args():
@@ -90,7 +96,7 @@ def main():
     )
 
     model = build_conditional_unet(config, int(dataset_config["image_size"][0])).to(device)
-    checkpoint = torch.load(checkpoint_path, map_location=device)
+    checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
     model.load_state_dict(checkpoint["model"])
     model.eval()
     print(f"checkpoint_epoch={int(checkpoint.get('epoch', -1)) + 1}", flush=True)
@@ -102,8 +108,12 @@ def main():
     sampler = DDIMSampler(
         model,
         scheduler,
-        num_steps=int(config["diffusion"]["ddim_steps"]),
-        eta=float(config["diffusion"]["ddim_eta"]),
+        num_steps=validation_steps(config),
+        capture_timesteps=config["diffusion"].get("capture_timesteps", (0.75, 0.5, 0.25)),
+    )
+    print(
+        f"sampler={type(sampler).__name__} steps={sampler.num_steps}",
+        flush=True,
     )
 
     summary, _ = run_validation(
@@ -118,6 +128,7 @@ def main():
         10,
         output_dir,
         seed,
+        full_uncertainty=True,
     )
     save_json(output_dir / "validation_summary.json", summary)
 
